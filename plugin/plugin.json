@@ -1,0 +1,7 @@
+{
+  "name": "agy-neko-widget",
+  "displayName": "反重力猫娘挂件",
+  "version": "1.0.0",
+  "description": "Antigravity 桌面猫娘悬浮挂件：支持四角反重力贴边、独立呆毛与尾巴动态、自定义台词/配图/皮肤，以及随 Antigravity 自动启停和任务完成提示。",
+  "logo": "assets/logo.png"
+}

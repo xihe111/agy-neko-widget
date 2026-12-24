@@ -1,0 +1,11 @@
+node_modules/
+config.json
+quota-state.json
+user-assets/
+*.exe
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+widget.key

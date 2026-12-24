@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>反重力猫娘挂件 · 设置</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: linear-gradient(160deg, #151226 0%, #1d1936 100%);
+      color: #f4f1ff;
+      font-family: "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+      padding: 18px;
+      font-size: 13px;
+    }
+    h1 {
+      font-size: 18px;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #a6d5ff, #d4a6ff, #ffbae6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(196, 168, 255, 0.22);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      font-size: 14px;
+      color: #d9c8ff;
+      margin-bottom: 12px;
+    }
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+    }
+    .custom-mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 8px 0 10px;
+    }
+    .custom-mode-item {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .custom-mode-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .custom-mode-row input[type="text"] {
+      flex: 1;
+      min-width: 90px;
+    }
+    .img-slot {
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .img-slot img {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      display: block;
+      margin: 6px auto 10px;
+      background: radial-gradient(circle, rgba(164, 130, 255, 0.2), transparent 70%);
+      border-radius: 10px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .row:last-child { margin-bottom: 0; }
+    .btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(196, 168, 255, 0.45);
+      background: rgba(154, 118, 255, 0.25);
+      color: #fff;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: rgba(154, 118, 255, 0.42); }
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .btn.danger {
+      background: rgba(255, 100, 130, 0.2);
+      border-color: rgba(255, 110, 140, 0.4);
+    }
+    .btn.primary {
+      background: linear-gradient(90deg, #7f74ff, #c97bff);
+      border: none;
+      font-weight: 600;
+    }
+    select, input[type="number"], input[type="text"], textarea {
+      background: rgba(0, 0, 0, 0.3);
+      color: #fff;
+      border: 1px solid rgba(196, 168, 255, 0.3);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+    .bubble-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      padding-right: 4px;
+    }
+    .bubble-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.24);
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .bubble-item input[type="text"] {
+      flex: 1;
+    }
+    .thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .toast {
+      font-size: 12px;
+      color: #a8f0c6;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .toast.error {
+      color: #ff8fa8;
+      font-weight: 600;
+    }
+    .toast.show { opacity: 1; }
+    .hint {
+      font-size: 11.5px;
+      color: #b9aee0;
+      line-height: 1.55;
+      margin: 2px 0 10px;
+    }
+    details.dev-panel {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(196, 168, 255, 0.28);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    details.dev-panel summary {
+      cursor: pointer;
+      color: #c8b6ff;
+      font-size: 12.5px;
+      font-weight: 600;
+      list-style: none;
+    }
+    details.dev-panel summary::-webkit-details-marker { display: none; }
+    details.dev-panel[open] summary { margin-bottom: 10px; }
+    .dev-btn-grid {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bubble-item input[type="text"] { min-width: 0; }
+    .btn:disabled { opacity: .3; cursor: default; }
+    .row input[type=range] { width: 220px; accent-color: #b59afa; }
+    output { color: #cbb9ff; font-variant-numeric: tabular-nums; }
+    select option { background: #231e3c; }
+    html { scroll-padding: 94px 0 76px; color-scheme: dark; }
+    header, .footer-bar { position:sticky; z-index:5; margin:0 -18px; padding:12px 18px; background:#19152d; }
+    header { top:0; border-bottom:1px solid #413754; margin-top:-18px; margin-bottom:14px; }
+    .footer-bar { bottom:0; border-top:1px solid #413754; margin-bottom:-18px; }
+    .footer-bar .primary { white-space:nowrap; background:#b7a4ff; color:#211633; padding:9px 16px; }
+    h1 { margin-bottom:9px; }
+    h1 small { font-size:12px; font-weight:400; margin-left:4px; }
+    nav { display:flex; justify-content:space-between; }
+    nav a { color:#e1d8ff; text-decoration:none; padding:4px 10px; border-radius:6px; }
+    nav a:hover, nav a:focus, nav a.current { background:#483969; color:white; }
+    .img-grid { grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); }
+    .img-slot button { padding:6px 8px; white-space:nowrap; }
+    .row { flex-wrap:wrap; }
+    .row > div { max-width:100%; }
+    .row > select { max-width:100%; }
+    .toast { opacity:0; }
+    .toast.show { opacity:1; }
+    .row input[type=range] { max-width:46%; }
+    .card { padding:16px; }
+    input[type=checkbox] { width:16px; height:16px; accent-color:#b59afa; }
+    @media(max-width:480px) { nav a { padding:4px 6px; } .img-slot button { padding:6px 4px; } }
+  </style>
+</head>
+<body>
+  <header><h1>猫娘陪伴 <small>设置</small></h1>
+    <nav><a href="#section-0">形象</a><a href="#section-1">状态</a><a href="#section-2">互动</a><a href="#section-3">外观</a><a href="#section-4" data-cap="quotaMonitor">额度</a><a href="#section-5">台词</a><a href="#test-area">预览</a></nav>
+  </header>
+
+  <div class="card" id="section-0">
+    <h2>形象换图（支持 PNG / GIF / WebP 动图）</h2>
+    <div class="img-grid">
+      <div class="img-slot">
+        <div>待机摸鱼形象</div>
+        <img id="preview-idle" alt="idle" />
+        <div style="display:flex;gap:6px;justify-content:center;">
+          <button class="btn" id="btn-pick-idle">更换图片</button>
+          <button class="btn secondary" id="btn-reset-idle">恢复默认</button>
+        </div>
+      </div>
+      <div class="img-slot">
+        <div>任务完成提示形象</div>
+        <img id="preview-done" alt="done" />
+        <div style="display:flex;gap:6px;justify-content:center;">
+          <button class="btn" id="btn-pick-done">更换图片</button>
+          <button class="btn secondary" id="btn-reset-done">恢复默认</button>
+        </div>
+      </div>
+      <div class="img-slot">
+        <div>举书看形象（reading）</div>
+        <img id="preview-reading" alt="reading" />
+        <div style="display:flex;gap:6px;justify-content:center;">
+          <button class="btn" id="btn-pick-reading">更换图片</button>
+          <button class="btn secondary" id="btn-reset-reading">恢复默认</button>
+        </div>
+      </div>
+      <div class="img-slot">
+        <div>画板画画形象（drawing）</div>
+        <img id="preview-drawing" alt="drawing" />
+        <div style="display:flex;gap:6px;justify-content:center;">
+          <button class="btn" id="btn-pick-drawing">更换图片</button>
+          <button class="btn secondary" id="btn-reset-drawing">恢复默认</button>
+        </div>
+      </div>
+      <div class="img-slot">
+        <div>异常/封条图（立绘或横条贴纸）</div>
+        <img id="preview-seal" alt="seal" />
+        <div style="display:flex;gap:6px;justify-content:center;">
+          <button class="btn" id="btn-pick-seal">更换图片</button>
+          <button class="btn secondary" id="btn-reset-seal">恢复默认</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="section-1">
+    <h2>状态模式、封条与自定义模式</h2>
+    <div class="row">
+      <label>启用新状态模式总开关（关闭则仅保留待机/等待/完成）</label>
+      <input type="checkbox" id="chk-state-modes" />
+    </div>
+    <div class="row">
+      <label>启用「举书看」模式（reading）</label>
+      <input type="checkbox" id="chk-reading-mode" />
+    </div>
+    <div class="row">
+      <label>启用「画板画画」模式（drawing）</label>
+      <input type="checkbox" id="chk-drawing-mode" />
+    </div>
+    <div class="row">
+      <label>启用「嘴部封条」网络/额度异常提示</label>
+      <input type="checkbox" id="chk-error-seal" />
+    </div>
+    <div class="row">
+      <label>启用模式切换平滑过渡动画</label>
+      <input type="checkbox" id="chk-mode-transition" />
+    </div>
+    <div class="row">
+      <label>启用猫猫分件独立微动效（呆毛 / 左右耳 / 尾巴）</label>
+      <input type="checkbox" id="chk-part-anim" />
+    </div>
+    <div class="row">
+      <label>启用等待确认穿透提醒气泡（wait，不挡底层按钮）</label>
+      <input type="checkbox" id="chk-review-alert" />
+    </div>
+    <div class="hint">外部调用按适配器鉴权设置提供 <code>X-Neko-Key</code> 请求头。自定义模式可通过 <code>POST http://127.0.0.1:47891/state</code> 传入对应 <code>modeKey</code> 触发：</div>
+    <div id="custom-mode-list" class="custom-mode-list"></div>
+    <button class="btn" id="btn-add-custom-mode">+ 新建自定义模式</button>
+  </div>
+
+  <div class="card" id="section-2">
+    <h2>陪伴互动</h2>
+    <div class="row"><label for="touchFeedback">分区触摸 · 摸头、戳脸、碰尾巴（默认形象）</label><input id="touchFeedback" type="checkbox"></div>
+    <div class="row"><label for="cursorTilt">鼠标移到身上时轻轻歪头</label><input id="cursorTilt" type="checkbox"></div>
+    <div class="row"><label for="idleMotion">待机小动作 · 伸懒腰、打盹、摇尾巴</label><input id="idleMotion" type="checkbox"></div>
+    <div class="row"><label for="snapDistance">贴边吸附距离 · <output id="snapDistanceVal"></output></label><input id="snapDistance" type="range" min="0" max="96" step="1"></div>
+    <div class="hint">设为 0 可关闭吸附。拖到屏幕顶部仍会倒挂。</div>
+  </div>
+
+  <div class="card" id="section-3">
+    <h2>外观与跟随</h2>
+    <div class="row">
+      <label>挂件大小：<span id="size-val">120</span> px</label>
+      <input type="range" id="size-range" min="50" max="500" step="5" style="width:220px;" />
+    </div>
+    <div class="row" style="justify-content:flex-end;gap:5px;margin-top:-4px;margin-bottom:12px;flex-wrap:wrap;">
+      <button class="btn secondary size-preset" data-size="50">50</button>
+      <button class="btn secondary size-preset" data-size="100">100</button>
+      <button class="btn secondary size-preset" data-size="150">150</button>
+      <button class="btn secondary size-preset" data-size="200">200</button>
+      <button class="btn secondary size-preset" data-size="300">300</button>
+      <button class="btn secondary size-preset" data-size="400">400</button>
+      <button class="btn secondary size-preset" data-size="500">500</button>
+    </div>
+    <div class="row">
+      <label>挂件不透明度：<span id="opacity-val">1.00</span></label>
+      <input type="range" id="opacity-range" min="0.35" max="1" step="0.05" style="width:220px;" />
+    </div>
+    <div class="row">
+      <label>气泡缩放：<span id="bubble-scale-val">1.00</span></label>
+      <input type="range" id="bubble-scale-range" min="0.65" max="1.6" step="0.05" style="width:220px;" />
+    </div>
+    <div class="row">
+      <label>气泡字号缩放：<span id="bubble-font-scale-val">1.00</span></label>
+      <input type="range" id="bubble-font-scale-range" min="0.75" max="1.6" step="0.05" style="width:220px;" />
+    </div>
+    <div class="row">
+      <label>呆毛旋转圈数：<span id="turns-val">3</span> 圈（0 为不转）</label>
+      <input type="range" id="turns-range" min="0" max="20" step="1" style="width:200px;" />
+    </div>
+    <div class="row">
+      <label>呆毛旋转速度：<span id="speed-val">2.5</span> 圈/秒</label>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <input type="range" id="speed-range" min="0.5" max="12" step="0.5" style="width:140px;" />
+        <button class="btn" id="btn-test-spin">试转</button>
+      </div>
+    </div>
+    <div class="row">
+      <label>反重力关闭时自动退出挂件</label>
+      <input type="checkbox" id="chk-autoexit" />
+    </div>
+    <div class="row">
+      <label>吸附跟随 Antigravity 窗口右下角</label>
+      <input type="checkbox" id="chk-follow" />
+    </div>
+    <div class="row">
+      <label>置顶策略</label>
+      <select id="sel-ontop">
+        <option value="smart">智能（活跃/任务完成时浮起，切游戏自动避让）</option>
+        <option value="always">始终置顶</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>贴边半隐藏探头（智能模式切后台时退缩 60%，悬停弹回）</label>
+      <input type="checkbox" id="chk-peeking" />
+    </div>
+    <div class="row">
+      <label>气泡播放方式</label>
+      <select id="sel-mode">
+        <option value="sequence">按顺序轮播</option>
+        <option value="random">随机抽取（相邻不重复）</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>气泡停留时间（秒，0 为常驻）</label>
+      <input type="number" id="inp-duration" min="0" max="60" step="0.5" style="width:80px;" />
+    </div>
+    <div class="row" style="justify-content:flex-end;gap:5px;margin-top:-4px;margin-bottom:12px;flex-wrap:wrap;">
+      <button class="btn secondary duration-preset" data-duration="0">常驻(0)</button>
+      <button class="btn secondary duration-preset" data-duration="5">5s</button>
+      <button class="btn secondary duration-preset" data-duration="8">8s</button>
+      <button class="btn secondary duration-preset" data-duration="15">15s</button>
+      <button class="btn secondary duration-preset" data-duration="30">30s</button>
+    </div>
+    <div class="row">
+      <label>点击与完成提示音效</label>
+      <input type="checkbox" id="chk-sound" />
+    </div>
+    <div class="row">
+      <label>总音量：<span id="volume-val">100%</span></label>
+      <input type="range" id="volume-range" min="0" max="1" step="0.05" style="width:220px;" />
+    </div>
+    <div class="row">
+      <label for="pokeVolume">触摸音量 · <output id="pokeVolumeVal"></output></label>
+      <input id="pokeVolume" type="range" min="0" max="1" step=".05">
+    </div>
+    <div class="row">
+      <label for="doneVolume">完成音量 · <output id="doneVolumeVal"></output></label>
+      <input id="doneVolume" type="range" min="0" max="1" step=".05">
+    </div>
+    <div class="row">
+      <label for="alertVolume">确认与额度提醒 · <output id="alertVolumeVal"></output></label>
+      <input id="alertVolume" type="range" min="0" max="1" step=".05">
+    </div>
+    <div class="row">
+      <label>戳一戳音效预设</label>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <select id="sel-poke-sound">
+          <option value="chime">叮咚（chime）</option>
+          <option value="meow">喵呜（meow）</option>
+          <option value="quack">小黄鸭（quack）</option>
+          <option value="bell">风铃（bell）</option>
+          <option value="custom">自定义本地音频</option>
+        </select>
+        <button class="btn secondary" id="btn-pick-poke-audio">选音频</button>
+        <button class="btn secondary" id="btn-reset-poke-audio">默认</button>
+        <button class="btn" id="btn-play-poke-audio">🔊 试听</button>
+      </div>
+    </div>
+    <div class="row">
+      <label>审查/确认提醒独立音效</label>
+      <input type="checkbox" id="chk-alert-sound" />
+    </div>
+    <div class="row">
+      <label>确认提醒音效预设</label>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <select id="sel-alert-sound">
+          <option value="bell">清脆风铃（bell）</option>
+          <option value="chime">叮咚（chime）</option>
+          <option value="meow">喵呜（meow）</option>
+          <option value="quack">小黄鸭（quack）</option>
+          <option value="custom">自定义本地音频</option>
+        </select>
+        <button class="btn secondary" id="btn-pick-alert-audio">选音频</button>
+        <button class="btn secondary" id="btn-reset-alert-audio">默认</button>
+        <button class="btn" id="btn-play-alert-audio">🔊 试听</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="section-4" data-cap="quotaMonitor">
+    <h2>额度监测与贴心提醒</h2>
+    <div class="row">
+      <label>后台定时监测额度回血重置并自动播报</label>
+      <input type="checkbox" id="chk-quota-poll" />
+    </div>
+    <div class="row">
+      <label>低额度主动预警（跌破阈值时提醒，每周期去重）</label>
+      <input type="checkbox" id="chk-low-quota-alert" />
+    </div>
+    <div class="row">
+      <label>低额度预警阈值：<span id="low-quota-val">15</span>%</label>
+      <input type="range" id="low-quota-range" min="5" max="50" step="1" style="width:220px;" />
+    </div>
+    <div class="row">
+      <label>能量到期提醒日期（提前 N 天触发撒娇气泡，留空关闭）</label>
+      <input type="date" id="inp-renewal-date" style="width:150px;" />
+    </div>
+    <div class="row">
+      <label>提前提醒天数（1~14 天，整数）</label>
+      <input type="number" id="inp-renewal-lead" min="1" max="14" step="1" style="width:80px;" />
+    </div>
+  </div>
+
+  <div class="card" id="section-5">
+    <h2>触摸对话气泡列表</h2>
+    <div id="bubble-list" class="bubble-list"></div>
+    <div class="hint">可用占位符：{5h} 当前分组 5 小时额度百分比 · {weekly} 每周额度百分比 · {5h_reset} 5 小时重置倒计时 · {weekly_reset} 每周重置倒计时 · {time} 当前时间（HH:MM）</div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn" id="btn-add-bubble">+ 添加一条台词</button>
+    </div>
+  </div>
+
+  <details class="dev-panel" id="test-area">
+    <summary>🧪 调试与效果测试（点击展开）</summary>
+    <div class="dev-btn-grid">
+      <button class="btn secondary" id="btn-test-reading">📖 举书看</button>
+      <button class="btn secondary" id="btn-test-drawing">🎨 画画</button>
+      <button class="btn secondary" id="btn-test-wait">⏳ 穿透确认提醒</button>
+      <button class="btn secondary" id="btn-test-seal">🚫 切换封条</button>
+      <button class="btn secondary" id="btn-test-idle">💤 恢复待机</button>
+      <button class="btn secondary" id="btn-test-done">✨ 测试任务完成提示</button>
+      <button class="btn secondary" id="btn-test-quota">📊 立即查额度</button>
+      <button class="btn secondary" id="btn-test-refill">⚡ 测试回血重置彩蛋</button>
+      <button class="btn secondary" id="btn-test-renewal">💗 预览撒娇提醒气泡</button>
+    </div>
+  </details>
+
+  <div class="footer-bar">
+    <span id="save-toast" class="toast">已保存并即时生效喵～</span>
+    <button class="btn primary" id="btn-save">保存全部设置</button>
+  </div>
+
+  <script>
+    let state = null;
+    const nav = [...document.querySelectorAll('nav a')];
+    const panels = nav.map(el => document.querySelector(el.hash));
+    nav.at(-1).onclick = () => { panels.at(-1).open = true; };
+    function markPanel() {
+      const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const idx = bottom ? nav.length - 1 : Math.max(0, panels.findLastIndex(p => p && p.style.display !== 'none' && p.getBoundingClientRect().top <= 105));
+      nav.forEach((el, i) => el.classList.toggle('current', i === idx));
+    }
+    window.addEventListener('scroll', markPanel, { passive: true });
+    markPanel();
+    let isDirty = false;
+    const extras = ['touchFeedback', 'cursorTilt', 'idleMotion', 'snapDistance', 'pokeVolume', 'doneVolume', 'alertVolume']
+      .map(id => document.getElementById(id));
+    function showLevel(input) {
+      const out = document.getElementById(input.id + 'Val');
+      if (out) out.textContent = input.id === 'snapDistance' ? input.value + ' px' : Math.round(input.value * 100) + '%';
+    }
+    for (const input of extras) input.oninput = () => { isDirty = true; showLevel(input); };
+    function extraSettings() {
+      return Object.fromEntries(extras.map(el => [el.id, el.type === 'checkbox' ? el.checked : Number(el.value)]));
+    }
+    function volumeSettings() {
+      const { pokeVolume, doneVolume, alertVolume } = extraSettings();
+      return { pokeVolume, doneVolume, alertVolume };
+    }
+    let toastTimer = null;
+    const userEditedTraySynced = new Set();
+
+    const previewIdle = document.getElementById('preview-idle');
+    const previewDone = document.getElementById('preview-done');
+    const previewReading = document.getElementById('preview-reading');
+    const previewDrawing = document.getElementById('preview-drawing');
+    const previewSeal = document.getElementById('preview-seal');
+    const chkStateModes = document.getElementById('chk-state-modes');
+    const chkReadingMode = document.getElementById('chk-reading-mode');
+    const chkDrawingMode = document.getElementById('chk-drawing-mode');
+    const chkErrorSeal = document.getElementById('chk-error-seal');
+    const chkModeTransition = document.getElementById('chk-mode-transition');
+    const chkPartAnim = document.getElementById('chk-part-anim');
+    const chkReviewAlert = document.getElementById('chk-review-alert');
+    const customModeList = document.getElementById('custom-mode-list');
+    const sizeRange = document.getElementById('size-range');
+    const sizeVal = document.getElementById('size-val');
+    const turnsRange = document.getElementById('turns-range');
+    const turnsVal = document.getElementById('turns-val');
+    const speedRange = document.getElementById('speed-range');
+    const speedVal = document.getElementById('speed-val');
+    const opacityRange = document.getElementById('opacity-range');
+    const opacityVal = document.getElementById('opacity-val');
+    const bubbleScaleRange = document.getElementById('bubble-scale-range');
+    const bubbleScaleVal = document.getElementById('bubble-scale-val');
+    const bubbleFontScaleRange = document.getElementById('bubble-font-scale-range');
+    const bubbleFontScaleVal = document.getElementById('bubble-font-scale-val');
+    const volumeRange = document.getElementById('volume-range');
+    const volumeVal = document.getElementById('volume-val');
+    const chkAutoexit = document.getElementById('chk-autoexit');
+    const chkFollow = document.getElementById('chk-follow');
+    const selOntop = document.getElementById('sel-ontop');
+    const chkPeeking = document.getElementById('chk-peeking');
+    const selMode = document.getElementById('sel-mode');
+    const inpDuration = document.getElementById('inp-duration');
+    const chkSound = document.getElementById('chk-sound');
+    const selPokeSound = document.getElementById('sel-poke-sound');
+    const chkAlertSound = document.getElementById('chk-alert-sound');
+    const selAlertSound = document.getElementById('sel-alert-sound');
+    const chkQuotaPoll = document.getElementById('chk-quota-poll');
+    const chkLowQuotaAlert = document.getElementById('chk-low-quota-alert');
+    const lowQuotaRange = document.getElementById('low-quota-range');
+    const lowQuotaVal = document.getElementById('low-quota-val');
+    const inpRenewalDate = document.getElementById('inp-renewal-date');
+    const inpRenewalLead = document.getElementById('inp-renewal-lead');
+    const bubbleList = document.getElementById('bubble-list');
+    const saveToast = document.getElementById('save-toast');
+
+    function clampNumber(value, min, max, fallback) {
+      if (value === '' || value === null || value === undefined) return fallback;
+      const n = Number(value);
+      if (!Number.isFinite(n)) return fallback;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function clampInt(value, min, max, fallback) {
+      const n = clampNumber(value, min, max, fallback);
+      return Math.round(n);
+    }
+
+    const RESERVED_MODE_KEYS = new Set(['idle', 'reading', 'drawing', 'wait', 'done', 'error']);
+
+    function flashToast(msg = '已保存并即时生效喵～', isError = false) {
+      clearTimeout(toastTimer);
+      saveToast.textContent = msg;
+      saveToast.classList.toggle('error', !!isError);
+      saveToast.classList.add('show');
+      toastTimer = setTimeout(() => {
+        saveToast.classList.remove('show', 'error');
+        toastTimer = null;
+      }, isError ? 4200 : 2200);
+    }
+
+    function validateCustomModesUI() {
+      const list = state.customModes || [];
+      const keyInputs = customModeList.querySelectorAll('.custom-mode-key-input');
+      const seen = new Set();
+
+      keyInputs.forEach((el) => { el.style.borderColor = ''; });
+
+      for (let i = 0; i < list.length; i++) {
+        const inp = keyInputs[i];
+        const rawText = String(inp ? inp.value : (list[i].rawKeyInput ?? list[i].modeKey ?? '')).trim();
+        const cleaned = rawText.toLowerCase().replace(/[^a-z0-9_-]/g, '');
+        const markInvalid = (msg) => {
+          if (inp) {
+            inp.style.borderColor = '#ff5c7c';
+            inp.focus();
+            inp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          flashToast(msg, true);
+          return { ok: false, message: msg };
+        };
+
+        if (!rawText || !cleaned) {
+          return markInvalid(`第 ${i + 1} 个自定义模式触发键不能为空或中文，请填英文字母/数字！`);
+        }
+        if (rawText.toLowerCase() !== cleaned) {
+          return markInvalid(`第 ${i + 1} 个自定义模式触发键「${rawText}」含非法字符，仅限英文/数字/_/-！`);
+        }
+        if (RESERVED_MODE_KEYS.has(cleaned)) {
+          return markInvalid(`触发键「${cleaned}」是系统保留状态名，请换一个名字！`);
+        }
+        if (seen.has(cleaned)) {
+          return markInvalid(`自定义模式触发键「${cleaned}」重复，请保持唯一！`);
+        }
+        seen.add(cleaned);
+        list[i].modeKey = cleaned;
+        list[i].rawKeyInput = cleaned;
+      }
+      return { ok: true };
+    }
+
+    function renderBubbles() {
+      bubbleList.innerHTML = '';
+      (state.bubbles || []).forEach((b, idx) => {
+        const row = document.createElement('div');
+        row.className = 'bubble-item';
+
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.value = b.text || '';
+        inp.placeholder = '输入点击时弹出的台词...';
+        inp.oninput = () => {
+          state.bubbles[idx].text = inp.value;
+          isDirty = true;
+        };
+        row.appendChild(inp);
+
+        if (b.resolvedImage) {
+          const thumb = document.createElement('img');
+          thumb.className = 'thumb';
+          thumb.src = b.resolvedImage;
+          row.appendChild(thumb);
+        }
+
+        const imgBtn = document.createElement('button');
+        imgBtn.className = 'btn secondary';
+        imgBtn.textContent = b.image ? '换图' : '配图';
+        imgBtn.onclick = async () => {
+          const picked = await window.nekoAPI.pickImage(`bubble-${idx}`);
+          if (picked) {
+            state.bubbles[idx].image = picked.relPath;
+            state.bubbles[idx].resolvedImage = picked.url;
+            isDirty = true;
+            renderBubbles();
+          }
+        };
+        row.appendChild(imgBtn);
+
+        for (const direction of [-1, 1]) {
+          const move = document.createElement('button');
+          move.className = 'btn secondary';
+          move.textContent = direction < 0 ? '↑' : '↓';
+          move.title = direction < 0 ? '上移' : '下移';
+          const target = idx + direction;
+          move.disabled = !state.bubbles[target];
+          move.onclick = () => {
+            [state.bubbles[idx], state.bubbles[target]] = [state.bubbles[target], state.bubbles[idx]];
+            isDirty = true;
+            renderBubbles();
+            bubbleList.children[target].scrollIntoView({ block: 'nearest' });
+          };
+          row.appendChild(move);
+        }
+        const delBtn = document.createElement('button');
+        delBtn.className = 'btn danger';
+        delBtn.textContent = '删';
+        delBtn.onclick = () => {
+          state.bubbles.splice(idx, 1);
+          isDirty = true;
+          renderBubbles();
+        };
+        row.appendChild(delBtn);
+
+        bubbleList.appendChild(row);
+      });
+    }
+
+    function renderCustomModes() {
+      customModeList.innerHTML = '';
+      (state.customModes || []).forEach((cm, idx) => {
+        const card = document.createElement('div');
+        card.className = 'custom-mode-item';
+
+        const r1 = document.createElement('div');
+        r1.className = 'custom-mode-row';
+
+        const chk = document.createElement('input');
+        chk.type = 'checkbox';
+        chk.checked = cm.enabled !== false;
+        chk.title = '启用该自定义模式';
+        chk.onchange = () => { state.customModes[idx].enabled = chk.checked; isDirty = true; };
+        r1.appendChild(chk);
+
+        const keyInp = document.createElement('input');
+        keyInp.type = 'text';
+        keyInp.className = 'custom-mode-key-input';
+        keyInp.placeholder = '触发键 (英文/数字，如 coding)';
+        keyInp.value = cm.rawKeyInput !== undefined ? cm.rawKeyInput : (cm.modeKey || '');
+        keyInp.oninput = () => {
+          const rawVal = keyInp.value;
+          const cleanVal = rawVal.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+          state.customModes[idx].rawKeyInput = rawVal;
+          state.customModes[idx].modeKey = cleanVal;
+          const invalid = !cleanVal || rawVal.trim().toLowerCase() !== cleanVal || RESERVED_MODE_KEYS.has(cleanVal);
+          keyInp.style.borderColor = invalid ? '#ff5c7c' : '';
+          isDirty = true;
+        };
+        r1.appendChild(keyInp);
+
+        const lblInp = document.createElement('input');
+        lblInp.type = 'text';
+        lblInp.placeholder = '显示名称';
+        lblInp.value = cm.label || '';
+        lblInp.oninput = () => { state.customModes[idx].label = lblInp.value; isDirty = true; };
+        r1.appendChild(lblInp);
+
+        if (cm.resolvedImage) {
+          const thumb = document.createElement('img');
+          thumb.className = 'thumb';
+          thumb.src = cm.resolvedImage;
+          r1.appendChild(thumb);
+        }
+
+        const r2 = document.createElement('div');
+        r2.className = 'custom-mode-row';
+
+        const transSel = document.createElement('select');
+        [['pop', 'Q弹'], ['fade', '淡入淡出'], ['bounce', '轻跳'], ['none', '无动画']].forEach(([val, text]) => {
+          const opt = document.createElement('option');
+          opt.value = val;
+          opt.textContent = text;
+          transSel.appendChild(opt);
+        });
+        transSel.value = cm.transition || 'pop';
+        transSel.onchange = () => { state.customModes[idx].transition = transSel.value; isDirty = true; };
+        r2.appendChild(transSel);
+
+        const durInp = document.createElement('input');
+        durInp.type = 'number';
+        durInp.min = '0';
+        durInp.max = '30000';
+        durInp.step = '100';
+        durInp.style.width = '88px';
+        durInp.title = '最小停留毫秒';
+        durInp.value = cm.minDurationMs ?? 1500;
+        durInp.oninput = () => { state.customModes[idx].minDurationMs = clampInt(durInp.value, 0, 30000, 1500); isDirty = true; };
+        r2.appendChild(durInp);
+
+        const pickBtn = document.createElement('button');
+        pickBtn.className = 'btn secondary';
+        pickBtn.textContent = cm.image ? '换图' : '传图';
+        pickBtn.onclick = async () => {
+          const picked = await window.nekoAPI.pickImage(`custom-${cm.modeKey || idx}`);
+          if (picked) {
+            state.customModes[idx].image = picked.relPath;
+            state.customModes[idx].resolvedImage = picked.url;
+            isDirty = true;
+            renderCustomModes();
+          }
+        };
+        r2.appendChild(pickBtn);
+
+        const clrImgBtn = document.createElement('button');
+        clrImgBtn.className = 'btn secondary';
+        clrImgBtn.textContent = '清图';
+        clrImgBtn.onclick = () => {
+          state.customModes[idx].image = '';
+          state.customModes[idx].resolvedImage = '';
+          isDirty = true;
+          renderCustomModes();
+        };
+        r2.appendChild(clrImgBtn);
+
+        const tryBtn = document.createElement('button');
+        tryBtn.className = 'btn';
+        tryBtn.textContent = '试看';
+        tryBtn.onclick = async () => {
+          const check = validateCustomModesUI();
+          if (!check.ok) return;
+          await window.nekoAPI.saveConfig({ customModes: state.customModes });
+          window.nekoAPI.previewState({ mode: state.customModes[idx].modeKey, source: 'settings-preview' });
+        };
+        r2.appendChild(tryBtn);
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'btn danger';
+        delBtn.textContent = '删';
+        delBtn.onclick = () => {
+          state.customModes.splice(idx, 1);
+          isDirty = true;
+          renderCustomModes();
+        };
+        r2.appendChild(delBtn);
+
+        card.appendChild(r1);
+        card.appendChild(r2);
+        customModeList.appendChild(card);
+      });
+    }
+
+    function renderAll(cfg, force = false) {
+      // Fix #4: protect unsaved edits while still syncing live tray/context-menu toggles & image previews
+      if (isDirty && !force && state) {
+        previewIdle.src = cfg.resolvedIdleImage || '';
+        previewDone.src = cfg.resolvedDoneImage || '';
+        previewReading.src = cfg.resolvedReadingImage || '';
+        previewDrawing.src = cfg.resolvedDrawingImage || '';
+        previewSeal.src = cfg.resolvedSealImage || '';
+        if (!userEditedTraySynced.has('followAntigravity')) {
+          chkFollow.checked = !!cfg.followAntigravity;
+          state.followAntigravity = !!cfg.followAntigravity;
+        }
+        if (!userEditedTraySynced.has('alwaysOnTopMode')) {
+          selOntop.value = cfg.alwaysOnTopMode || 'smart';
+          state.alwaysOnTopMode = cfg.alwaysOnTopMode || 'smart';
+        }
+        return;
+      }
+      state = JSON.parse(JSON.stringify(cfg));
+      const caps = state.adapter?.capabilities || { quotaMonitor: true, windowTracking: true, autoExit: true };
+      document.querySelectorAll('[data-cap]').forEach((el) => {
+        const capName = el.getAttribute('data-cap');
+        el.style.display = caps[capName] === false ? 'none' : '';
+      });
+      if (caps.windowTracking === false) {
+        for (const id of ['chk-follow', 'sel-top', 'chk-peeking', 'chk-autoexit']) {
+          const rowEl = document.getElementById(id)?.closest('.row');
+          if (rowEl) rowEl.style.display = 'none';
+        }
+      }
+      if (caps.autoExit === false) {
+        const rowEl = document.getElementById('chk-autoexit')?.closest('.row');
+        if (rowEl) rowEl.style.display = 'none';
+      }
+      for (const el of extras) {
+        if (el.type === 'checkbox') el.checked = state[el.id] !== false;
+        else el.value = state[el.id] ?? (el.id === 'snapDistance' ? 36 : 1);
+        showLevel(el);
+      }
+      state.customModes = Array.isArray(state.customModes) ? state.customModes : [];
+      previewIdle.src = state.resolvedIdleImage || '';
+      previewDone.src = state.resolvedDoneImage || '';
+      previewReading.src = state.resolvedReadingImage || '';
+      previewDrawing.src = state.resolvedDrawingImage || '';
+      previewSeal.src = state.resolvedSealImage || '';
+
+      chkStateModes.checked = state.enableStateModes !== false;
+      chkReadingMode.checked = state.enableReadingMode !== false;
+      chkDrawingMode.checked = state.enableDrawingMode !== false;
+      chkErrorSeal.checked = state.enableErrorSeal !== false;
+      chkModeTransition.checked = state.enableModeTransition !== false;
+      chkPartAnim.checked = state.enablePartAnimation !== false;
+      chkReviewAlert.checked = state.reviewAlertEnabled !== false;
+
+      sizeRange.value = state.size || 120;
+      sizeVal.textContent = sizeRange.value;
+      const turns = clampInt(state.ahogeTurns, 0, 20, 3);
+      turnsRange.value = turns;
+      turnsVal.textContent = turns;
+      speedRange.value = state.ahogeSpeed || 2.5;
+      speedVal.textContent = speedRange.value;
+      const opacity = clampNumber(state.opacity, 0.35, 1, 1);
+      opacityRange.value = opacity;
+      opacityVal.textContent = opacity.toFixed(2);
+      const bubbleScale = clampNumber(state.bubbleScale, 0.65, 1.6, 1);
+      bubbleScaleRange.value = bubbleScale;
+      bubbleScaleVal.textContent = bubbleScale.toFixed(2);
+      const bubbleFontScale = clampNumber(state.bubbleFontScale, 0.75, 1.6, 1);
+      bubbleFontScaleRange.value = bubbleFontScale;
+      bubbleFontScaleVal.textContent = bubbleFontScale.toFixed(2);
+      const volume = clampNumber(state.soundVolume, 0, 1, 1);
+      volumeRange.value = volume;
+      volumeVal.textContent = `${Math.round(volume * 100)}%`;
+      chkAutoexit.checked = state.autoExitWithAntigravity !== false;
+      chkFollow.checked = !!state.followAntigravity;
+      selOntop.value = state.alwaysOnTopMode || 'smart';
+      chkPeeking.checked = state.enablePeekingMode !== false;
+      selMode.value = state.bubbleMode || 'random';
+      inpDuration.value = state.bubbleDuration ?? 4.8;
+      chkSound.checked = state.soundEnabled !== false;
+      selPokeSound.value = state.pokeSoundPreset || 'chime';
+      chkAlertSound.checked = state.reviewAlertSoundEnabled !== false;
+      selAlertSound.value = state.reviewAlertSoundPreset || 'bell';
+      chkQuotaPoll.checked = state.quotaPollEnabled !== false;
+      chkLowQuotaAlert.checked = state.enableLowQuotaAlert !== false;
+      const lowThresh = clampInt(state.lowQuotaThreshold, 5, 50, 15);
+      lowQuotaRange.value = lowThresh;
+      lowQuotaVal.textContent = lowThresh;
+      inpRenewalDate.value = state.renewalReminderDate || '';
+      inpRenewalLead.value = clampInt(state.renewalReminderLeadDays, 1, 14, 3);
+      isDirty = false;
+      userEditedTraySynced.clear();
+      renderCustomModes();
+      renderBubbles();
+    }
+
+    sizeRange.oninput = () => { sizeVal.textContent = sizeRange.value; isDirty = true; };
+    turnsRange.oninput = () => { turnsVal.textContent = turnsRange.value; isDirty = true; };
+    speedRange.oninput = () => { speedVal.textContent = speedRange.value; isDirty = true; };
+    opacityRange.oninput = () => { opacityVal.textContent = Number(opacityRange.value).toFixed(2); isDirty = true; };
+    bubbleScaleRange.oninput = () => { bubbleScaleVal.textContent = Number(bubbleScaleRange.value).toFixed(2); isDirty = true; };
+    bubbleFontScaleRange.oninput = () => { bubbleFontScaleVal.textContent = Number(bubbleFontScaleRange.value).toFixed(2); isDirty = true; };
+    volumeRange.oninput = () => { volumeVal.textContent = `${Math.round(Number(volumeRange.value) * 100)}%`; isDirty = true; };
+    lowQuotaRange.oninput = () => { lowQuotaVal.textContent = lowQuotaRange.value; isDirty = true; };
+
+    // Instant-effect independent switches for state modes & peeking
+    chkStateModes.onchange = async () => { await window.nekoAPI.saveConfig({ enableStateModes: chkStateModes.checked }); };
+    chkReadingMode.onchange = async () => { await window.nekoAPI.saveConfig({ enableReadingMode: chkReadingMode.checked }); };
+    chkDrawingMode.onchange = async () => { await window.nekoAPI.saveConfig({ enableDrawingMode: chkDrawingMode.checked }); };
+    chkErrorSeal.onchange = async () => { await window.nekoAPI.saveConfig({ enableErrorSeal: chkErrorSeal.checked }); };
+    chkModeTransition.onchange = async () => { await window.nekoAPI.saveConfig({ enableModeTransition: chkModeTransition.checked }); };
+    chkPartAnim.onchange = async () => { await window.nekoAPI.saveConfig({ enablePartAnimation: chkPartAnim.checked }); };
+    chkReviewAlert.onchange = async () => { await window.nekoAPI.saveConfig({ reviewAlertEnabled: chkReviewAlert.checked }); };
+    chkPeeking.onchange = async () => { await window.nekoAPI.saveConfig({ enablePeekingMode: chkPeeking.checked }); };
+
+    chkAutoexit.onchange = () => { isDirty = true; };
+    chkFollow.onchange = () => { userEditedTraySynced.add('followAntigravity'); isDirty = true; };
+    selOntop.onchange = () => { userEditedTraySynced.add('alwaysOnTopMode'); isDirty = true; };
+    selMode.onchange = () => { isDirty = true; };
+    inpDuration.oninput = () => { isDirty = true; };
+    chkSound.onchange = () => { isDirty = true; };
+    selPokeSound.onchange = () => { isDirty = true; };
+    chkAlertSound.onchange = () => { isDirty = true; };
+    selAlertSound.onchange = () => { isDirty = true; };
+    chkQuotaPoll.onchange = () => { isDirty = true; };
+    chkLowQuotaAlert.onchange = () => { isDirty = true; };
+    inpRenewalDate.onchange = () => { isDirty = true; };
+    inpRenewalLead.oninput = () => { isDirty = true; };
+
+    let previewSealActive = false;
+    document.getElementById('btn-test-reading').onclick = () => window.nekoAPI.previewState({ mode: 'reading', source: 'settings-test' });
+    document.getElementById('btn-test-drawing').onclick = () => window.nekoAPI.previewState({ mode: 'drawing', source: 'settings-test' });
+    document.getElementById('btn-test-wait').onclick = () => window.nekoAPI.previewState({ mode: 'wait', project: '示例项目', waitType: 'permission', source: 'settings-test' });
+    document.getElementById('btn-test-seal').onclick = () => {
+      previewSealActive = !previewSealActive;
+      window.nekoAPI.previewState({ error: { active: previewSealActive, message: '网络好像断掉了喵...' } });
+    };
+    document.getElementById('btn-test-idle').onclick = () => {
+      previewSealActive = false;
+      window.nekoAPI.previewState({ mode: 'idle', error: { active: false, message: '' }, source: 'settings-test' });
+    };
+
+    document.getElementById('btn-add-custom-mode').onclick = () => {
+      const idx = (state.customModes || []).length + 1;
+      state.customModes.push({
+        id: `mode_${Date.now()}`,
+        modeKey: `custom_${idx}`,
+        label: `自定义模式${idx}`,
+        image: '',
+        resolvedImage: '',
+        enabled: true,
+        minDurationMs: 1500,
+        transition: 'pop'
+      });
+      isDirty = true;
+      renderCustomModes();
+    };
+
+    document.getElementById('btn-pick-poke-audio').onclick = async () => {
+      const res = await window.nekoAPI.pickAudio('poke');
+      if (res) { selPokeSound.value = 'custom'; flashToast('戳一戳本地音频已上传喵～'); }
+    };
+    document.getElementById('btn-reset-poke-audio').onclick = async () => {
+      await window.nekoAPI.resetAudio('poke');
+      selPokeSound.value = 'chime';
+      flashToast('已恢复默认戳一戳音效');
+    };
+    document.getElementById('btn-play-poke-audio').onclick = async () => {
+      await window.nekoAPI.saveConfig({
+        soundEnabled: chkSound.checked,
+        ...volumeSettings(),
+        soundVolume: clampNumber(volumeRange.value, 0, 1, 1),
+        pokeSoundPreset: selPokeSound.value
+      });
+      window.nekoAPI.playSound('poke');
+    };
+
+    document.getElementById('btn-pick-alert-audio').onclick = async () => {
+      const res = await window.nekoAPI.pickAudio('alert');
+      if (res) { selAlertSound.value = 'custom'; flashToast('确认提醒本地音频已上传喵～'); }
+    };
+    document.getElementById('btn-reset-alert-audio').onclick = async () => {
+      await window.nekoAPI.resetAudio('alert');
+      selAlertSound.value = 'bell';
+      flashToast('已恢复默认确认提醒音效');
+    };
+    document.getElementById('btn-play-alert-audio').onclick = async () => {
+      await window.nekoAPI.saveConfig({
+        soundEnabled: chkSound.checked,
+        ...volumeSettings(),
+        soundVolume: clampNumber(volumeRange.value, 0, 1, 1),
+        reviewAlertSoundEnabled: chkAlertSound.checked,
+        reviewAlertSoundPreset: selAlertSound.value
+      });
+      window.nekoAPI.playSound('alert');
+    };
+
+    document.querySelectorAll('.duration-preset').forEach((btn) => {
+      btn.onclick = () => {
+        inpDuration.value = btn.dataset.duration;
+        isDirty = true;
+      };
+    });
+
+    document.getElementById('btn-test-quota').onclick = () => {
+      window.nekoAPI.openQuotaPanel();
+    };
+    document.getElementById('btn-test-refill').onclick = () => {
+      window.nekoAPI.previewQuotaRefill();
+    };
+    document.getElementById('btn-test-renewal').onclick = async () => {
+      await window.nekoAPI.saveConfig({
+        renewalReminderDate: inpRenewalDate.value || '',
+        renewalReminderLeadDays: clampInt(inpRenewalLead.value, 1, 14, 3)
+      });
+      window.nekoAPI.previewRenewalReminder();
+    };
+
+    document.getElementById('btn-test-spin').onclick = async () => {
+      await window.nekoAPI.saveConfig({
+        ahogeTurns: clampInt(turnsRange.value, 0, 20, 3),
+        ahogeSpeed: Number(speedRange.value) || 2.5
+      });
+      window.nekoAPI.playMotion('ahoge-spin');
+    };
+
+    document.querySelectorAll('.size-preset').forEach((btn) => {
+      btn.onclick = async () => {
+        const s = Number(btn.dataset.size);
+        sizeRange.value = s;
+        sizeVal.textContent = s;
+        await window.nekoAPI.saveConfig({ size: s });
+        flashToast(`挂件大小已切换为 ${s} px 喵～`);
+      };
+    });
+
+    document.getElementById('btn-pick-idle').onclick = async () => {
+      const res = await window.nekoAPI.pickImage('idle');
+      if (res) flashToast('待机形象已更换喵～');
+    };
+    document.getElementById('btn-reset-idle').onclick = async () => {
+      await window.nekoAPI.resetImage('idle');
+      flashToast('已恢复默认待机图');
+    };
+    document.getElementById('btn-pick-done').onclick = async () => {
+      const res = await window.nekoAPI.pickImage('done');
+      if (res) flashToast('任务完成形象已更换喵～');
+    };
+    document.getElementById('btn-reset-done').onclick = async () => {
+      await window.nekoAPI.resetImage('done');
+      flashToast('已恢复默认任务完成图');
+    };
+    document.getElementById('btn-pick-reading').onclick = async () => {
+      const res = await window.nekoAPI.pickImage('reading');
+      if (res) flashToast('举书看立绘已更换喵～');
+    };
+    document.getElementById('btn-reset-reading').onclick = async () => {
+      await window.nekoAPI.resetImage('reading');
+      flashToast('已清除举书看立绘');
+    };
+    document.getElementById('btn-pick-drawing').onclick = async () => {
+      const res = await window.nekoAPI.pickImage('drawing');
+      if (res) flashToast('画板画画立绘已更换喵～');
+    };
+    document.getElementById('btn-reset-drawing').onclick = async () => {
+      await window.nekoAPI.resetImage('drawing');
+      flashToast('已清除画板画画立绘');
+    };
+    document.getElementById('btn-pick-seal').onclick = async () => {
+      const res = await window.nekoAPI.pickImage('seal');
+      if (res) flashToast('异常/封条图片已更换喵～');
+    };
+    document.getElementById('btn-reset-seal').onclick = async () => {
+      await window.nekoAPI.resetImage('seal');
+      flashToast('已恢复默认封条贴纸');
+    };
+    document.getElementById('btn-add-bubble').onclick = () => {
+      state.bubbles.push({ text: '' });
+      isDirty = true;
+      renderBubbles();
+      bubbleList.scrollTop = bubbleList.scrollHeight;
+    };
+    document.getElementById('btn-test-done').onclick = () => {
+      window.nekoAPI.testDoneToast();
+    };
+    document.getElementById('btn-save').onclick = async () => {
+      const modeCheck = validateCustomModesUI();
+      if (!modeCheck.ok) return;
+      const cleanBubbles = (state.bubbles || [])
+        .map((b) => ({ text: (b.text || '').trim(), ...(b.image ? { image: b.image } : {}) }))
+        .filter((b) => b.text || b.image);
+
+      const durationInput = inpDuration.value;
+      const parsedDuration = Number(durationInput);
+      const bubbleDuration = durationInput === '' || !Number.isFinite(parsedDuration)
+        ? 4.8
+        : (parsedDuration === 0 ? 0 : Math.max(1.5, Math.min(60, parsedDuration)));
+
+      const cleanCustomModes = (state.customModes || [])
+        .map((cm) => ({
+          id: cm.id || cm.modeKey,
+          modeKey: String(cm.modeKey || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, ''),
+          label: String(cm.label || cm.modeKey || '').trim(),
+          image: cm.image || '',
+          enabled: cm.enabled !== false,
+          minDurationMs: clampInt(cm.minDurationMs, 0, 30000, 1500),
+          transition: cm.transition || 'pop'
+        }))
+        .filter((cm) => cm.modeKey);
+
+      const patch = {
+        size: Number(sizeRange.value) || 120,
+        ahogeTurns: clampInt(turnsRange.value, 0, 20, 3),
+        ahogeSpeed: Number(speedRange.value) || 2.5,
+        opacity: clampNumber(opacityRange.value, 0.35, 1, 1),
+        bubbleScale: clampNumber(bubbleScaleRange.value, 0.65, 1.6, 1),
+        bubbleFontScale: clampNumber(bubbleFontScaleRange.value, 0.75, 1.6, 1),
+        autoExitWithAntigravity: chkAutoexit.checked,
+        enablePeekingMode: chkPeeking.checked,
+        ...extraSettings(),
+        bubbleMode: selMode.value,
+        bubbleDuration,
+        soundEnabled: chkSound.checked,
+        soundVolume: clampNumber(volumeRange.value, 0, 1, 1),
+        pokeSoundPreset: selPokeSound.value,
+        reviewAlertEnabled: chkReviewAlert.checked,
+        reviewAlertSoundEnabled: chkAlertSound.checked,
+        reviewAlertSoundPreset: selAlertSound.value,
+        enableStateModes: chkStateModes.checked,
+        enableReadingMode: chkReadingMode.checked,
+        enableDrawingMode: chkDrawingMode.checked,
+        enableErrorSeal: chkErrorSeal.checked,
+        enableModeTransition: chkModeTransition.checked,
+        enablePartAnimation: chkPartAnim.checked,
+        quotaPollEnabled: chkQuotaPoll.checked,
+        enableLowQuotaAlert: chkLowQuotaAlert.checked,
+        lowQuotaThreshold: clampInt(lowQuotaRange.value, 5, 50, 15),
+        renewalReminderDate: inpRenewalDate.value || '',
+        renewalReminderLeadDays: clampInt(inpRenewalLead.value, 1, 14, 3),
+        customModes: cleanCustomModes,
+        bubbles: cleanBubbles
+      };
+      // Only overwrite tray-synced switches if user explicitly touched them in settings
+      if (userEditedTraySynced.has('followAntigravity')) {
+        patch.followAntigravity = chkFollow.checked;
+      }
+      if (userEditedTraySynced.has('alwaysOnTopMode')) {
+        patch.alwaysOnTopMode = selOntop.value;
+      }
+
+      try {
+        const saved = await window.nekoAPI.saveConfig(patch);
+        userEditedTraySynced.clear();
+        renderAll(saved, true);
+        flashToast();
+      } catch {
+        isDirty = true;
+        flashToast('未保存，请检查目录权限与磁盘空间', true);
+      }
+    };
+
+    window.addEventListener('unhandledrejection', (e) => {
+      if (/未保存|保存失败/.test(String(e.reason))) {
+        e.preventDefault();
+        isDirty = true;
+        flashToast('未保存，请检查目录权限与磁盘空间', true);
+      }
+    });
+    if (window.nekoAPI.onSaveFailed) {
+      window.nekoAPI.onSaveFailed(() => {
+        isDirty = true;
+        flashToast('保存失败，请检查文件夹写入权限和磁盘空间', true);
+      });
+    }
+
+    window.nekoAPI.onConfigUpdated((next) => renderAll(next, false));
+    window.nekoAPI.getConfig().then((initial) => renderAll(initial, true));
+  </script>
+</body>
+</html>

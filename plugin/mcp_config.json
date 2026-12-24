@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "neko_widget": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/mcp-launcher.mjs"]
+    }
+  }
+}

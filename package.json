@@ -1,0 +1,13 @@
+{
+  "name": "agy-neko-widget",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Antigravity 右下角反重力猫娘触摸互动与任务完成 Q 版提示挂件",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron": "^35.0.0"
+  }
+}

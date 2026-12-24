@@ -1,0 +1,42 @@
+{
+  "agy-neko-widget": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": ".\\hooks\\notify-state.exe",
+        "timeout": 3
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "invoke_subagent|generate_image|ask_question|.*image.*|.*draw.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".\\hooks\\notify-state.exe",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "invoke_subagent|generate_image|ask_question|.*image.*|.*draw.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".\\hooks\\notify-state.exe",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": ".\\hooks\\notify-done.exe",
+        "timeout": 5
+      }
+    ]
+  }
+}

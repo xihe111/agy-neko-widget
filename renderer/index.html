@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title></title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="stage">
+    <div id="particles"></div>
+
+    <div id="bubble" class="bubble interactive hidden" role="status">
+      <div class="bubble-inner">
+        <div id="bubble-badge" class="bubble-badge hidden">✨ 任务完成</div>
+        <div id="bubble-text" class="bubble-text"></div>
+        <img id="bubble-img" class="bubble-img hidden" alt="" />
+        <div id="bubble-sub" class="bubble-sub hidden"></div>
+        <div id="bubble-quota" class="bubble-quota hidden"></div>
+      </div>
+      <span class="thought-dot dot-lg"></span>
+      <span class="thought-dot dot-sm"></span>
+    </div>
+
+    <div id="mascot-wrap" class="mascot-wrap interactive" title="左键戳一戳 · 拖动调位置 · 右键菜单">
+      <div class="mascot-aura"></div>
+      <div id="mascot-anim" class="mascot-anim mascot-anim-layer" data-mode="idle">
+        <div id="mascot-rig" class="mascot-rig">
+          <img id="part-tail" class="rig-part part-tail" draggable="false" alt="" />
+          <img id="part-body" class="rig-part part-body" draggable="false" alt="反重力猫娘" />
+          <img id="part-ear-l" class="rig-part part-ear-l" draggable="false" alt="" />
+          <img id="part-ear-r" class="rig-part part-ear-r" draggable="false" alt="" />
+          <img id="part-ahoge" class="rig-part part-ahoge" draggable="false" alt="" />
+          <img id="part-stars" class="rig-part part-stars" draggable="false" alt="" />
+        </div>
+        <div id="mascot-layers" class="mascot-layers hidden">
+          <img id="mascot-layer-a" class="mascot-layer" draggable="false" alt="反重力猫娘" />
+          <img id="mascot-layer-b" class="mascot-layer" draggable="false" alt="反重力猫娘" />
+        </div>
+        <img id="mascot-seal" class="mascot-seal hidden" draggable="false" alt="" />
+      </div>
+      <div id="mascot-state-pill" class="mascot-state-pill hidden"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
